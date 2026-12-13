@@ -8,7 +8,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Noto Sans KR', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -16,6 +16,9 @@
         }
         .font-mono-code {
             font-family: 'JetBrains Mono', monospace;
+        }
+        .font-handwriting {
+            font-family: 'Nanum Pen Script', cursive;
         }
         /* 기밀 모드 전용 스타일 */
         .classified-scanline {
@@ -93,12 +96,14 @@
                     <!-- 우측 버튼 영역 -->
                     <div class="flex items-center gap-2.5 shrink-0">
                         <button
+                            type="button"
                             onclick="openReportModal()"
                             class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-semibold bg-white text-zinc-900 border border-zinc-300 hover:bg-zinc-100 transition-colors">
                             <i data-lucide="siren" class="w-3.5 h-3.5"></i>
                             <span>변칙 현상 신고</span>
                         </button>
                         <button
+                            type="button"
                             onclick="openAuthModal()"
                             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-xs font-semibold bg-[#09090B] text-white hover:bg-zinc-800 transition-colors"
                             title="인가된 연구원 및 지휘부 전용">
@@ -106,7 +111,7 @@
                             <span>기밀 열람</span>
                         </button>
                         <!-- 모바일 메뉴 토글 -->
-                        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded text-zinc-700 hover:bg-zinc-100" aria-label="메뉴 열기">
+                        <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded text-zinc-700 hover:bg-zinc-100" aria-label="메뉴 열기">
                             <i data-lucide="menu" class="w-5 h-5"></i>
                         </button>
                     </div>
@@ -579,20 +584,24 @@
         <!-- 기밀 헤더 -->
         <header class="border-b border-zinc-800 bg-black/85 backdrop-blur-md sticky top-0 z-40">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-36 sm:h-40 md:h-44 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-5 min-w-0">
+                <div class="flex items-center gap-4 sm:gap-5 min-w-0 flex-1">
                     <img
                         src="https://i.ibb.co/PsXzPv8P/2.png"
                         alt="N.A.D.R. 기밀 아카이브 로고"
-                        class="h-28 sm:h-32 md:h-36 w-auto max-w-[360px] sm:max-w-[520px] md:max-w-[680px] object-contain shrink-0"
+                        class="h-24 sm:h-28 md:h-32 w-auto max-w-[260px] sm:max-w-[380px] lg:max-w-[460px] object-contain object-left shrink-0"
+                        onerror="this.style.display='none'; document.getElementById('classified-logo-fallback').classList.remove('hidden');"
                     >
-                    <div class="hidden xl:block border-l border-zinc-800 pl-5">
-                        <div class="text-sm font-bold text-red-500 font-mono-code">INTERNAL ARCHIVE // PROJECT HWANGRYONG</div>
-                        <div class="text-xs text-zinc-400 mt-0.5">국립방위변칙연구원 1급 기밀 기록 보관소</div>
+                    <div id="classified-logo-fallback" class="hidden px-4 py-3 rounded bg-red-950/80 border border-red-800 text-red-400 font-mono-code font-bold text-lg tracking-widest shrink-0">
+                        N.A.D.R. // OMEGA
+                    </div>
+                    <div class="hidden lg:block border-l border-zinc-800 pl-5 shrink-0">
+                        <div class="text-sm font-bold text-red-500 font-mono-code whitespace-nowrap">INTERNAL ARCHIVE // PROJECT HWANGRYONG</div>
+                        <div class="text-xs text-zinc-400 mt-0.5 whitespace-nowrap">국립방위변칙연구원 1급 기밀 기록 보관소</div>
                     </div>
                 </div>
                 <button
                     onclick="exitClassifiedMode()"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-zinc-900 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 text-xs font-mono-code font-semibold transition-colors shrink-0">
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-zinc-900 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 text-xs font-mono-code font-semibold transition-colors shrink-0 whitespace-nowrap">
                     <i data-lucide="log-out" class="w-3.5 h-3.5 text-red-400"></i>
                     <span>대국민 포털로 복귀</span>
                 </button>
@@ -659,6 +668,21 @@
                 </div>
 
                 <div id="classified-interviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- JS로 렌더링 -->
+                </div>
+            </section>
+
+            <!-- 실험체 보고서 및 인물 이력서 파일 아카이브 -->
+            <section class="border border-zinc-800 bg-zinc-950/90 rounded-lg p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-zinc-800 pb-4">
+                    <div>
+                        <span class="text-xs font-mono-code text-red-500 font-bold">SUBJECT FILES // EXPERIMENT REPORTS &amp; RESUMES</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">실험체 보고서 및 인물 이력서</h2>
+                    </div>
+                    <span class="text-xs text-zinc-400">첨부된 기밀 문서 파일을 클릭하면 원본 스캔 이미지를 열람할 수 있습니다.</span>
+                </div>
+
+                <div id="classified-files-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- JS로 렌더링 -->
                 </div>
             </section>
@@ -747,8 +771,10 @@
 
     <!-- 1. 요원 상세 프로필 모달 -->
     <div id="agent-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 modal-backdrop">
-        <div class="bg-white border border-slate-300 rounded-lg w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl modal-box" id="agent-modal-content">
-            <!-- JS 동적 삽입 -->
+        <div id="agent-modal-box" class="bg-white border border-slate-300 rounded-lg w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl modal-box">
+            <div id="agent-modal-content">
+                <!-- JS 동적 삽입 -->
+            </div>
         </div>
     </div>
 
@@ -813,6 +839,31 @@
     <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 modal-backdrop">
         <div class="bg-white border border-slate-300 rounded-lg w-full max-w-xl p-6 sm:p-8 shadow-2xl modal-box" id="notice-modal-content">
             <!-- JS 동적 삽입 -->
+        </div>
+    </div>
+
+    <!-- 3-1. 기밀 문서 / 원본 PDF 뷰어 모달 -->
+    <div id="file-viewer-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 modal-backdrop">
+        <div class="bg-zinc-950 border border-zinc-800 rounded-lg w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl modal-box">
+            <div class="px-4 sm:px-6 py-3.5 bg-zinc-900 text-white flex items-center justify-between gap-4 border-b border-zinc-800">
+                <div class="min-w-0">
+                    <div id="file-viewer-meta" class="text-[11px] font-mono-code text-red-400 truncate">CLASSIFIED DOCUMENT</div>
+                    <h3 id="file-viewer-title" class="text-sm sm:text-base font-bold text-white truncate">문서 열람</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="file-viewer-external" href="#" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-mono-code text-zinc-200 transition-colors">
+                        <span>새 창 열기</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button type="button" onclick="closeFileViewerModal()" class="p-1.5 rounded text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors" aria-label="문서 뷰어 닫기">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-black overflow-hidden">
+                <iframe id="file-viewer-iframe" src="" title="기밀 문서 PDF 뷰어" class="w-full h-full border-0 bg-black"></iframe>
+            </div>
         </div>
     </div>
 
@@ -1117,323 +1168,221 @@
         ];
 
         // =====================================================================
+        // 2-1. 기밀 문서 스캔 파일 데이터 (실험체 보고서 및 인물 이력서 원본 PDF)
+        // =====================================================================
+        const CLASSIFIED_FILES = [
+            {
+                fileName: '이채원_청룡_실험체_보고서.pdf',
+                code: 'NADR-EX-E01',
+                category: '실험체 보고서',
+                subject: '이채원 (청룡)',
+                driveId: '1541oQWl1Hd5tzEDZs1edBL8DSbTpE8rY'
+            },
+            {
+                fileName: '백시연_백호_실험체_보고서.pdf',
+                code: 'NADR-EX-W02',
+                category: '실험체 보고서',
+                subject: '백시연 (백호)',
+                driveId: '1HPM-lEUrZdbj2liojDXvdvBO8FTMMSu3'
+            },
+            {
+                fileName: '김도하_주작_실험체_보고서.pdf',
+                code: 'NADR-EX-S03',
+                category: '실험체 보고서',
+                subject: '김도하 (주작)',
+                driveId: '1UwrFm-7H0Iq2WdvvrukQzirzjPbRIvpg'
+            },
+            {
+                fileName: '문서현_현무_실험체_보고서.pdf',
+                code: 'NADR-EX-N04',
+                category: '실험체 보고서',
+                subject: '문서현 (현무)',
+                driveId: '1rhJ3spb6gSVvSdLb1c0RdtpblYFnJ9cg'
+            },
+            {
+                fileName: '임흑아_무당_인물_이력서.pdf',
+                code: 'NADR-◼︎◼︎◼︎◼︎-000',
+                category: '인물 이력서',
+                subject: '임흑아 (특별 의례고문)',
+                driveId: '1MGC68LRIlBMzPb8h4puIKlese9ApIHVc'
+            },
+            {
+                fileName: '임흑아_고위_개체_기록서.pdf',
+                code: 'NADR-◼︎◼︎◼︎◼︎-000',
+                category: '고위 개체 기록서',
+                subject: '임흑아 (의식 집행자)',
+                driveId: '14rnfI7WYnbBAhy-8ehh8VLZuLmzMvb1i'
+            }
+        ];
+
+        // =====================================================================
         // 3. 초기 렌더링 함수
         // =====================================================================
-        function renderAgents() {
+        function updateClock() {
+            const clockEl = document.getElementById('live-clock');
+            if (!clockEl) return;
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            clockEl.textContent = `${hh}:${mm}:${ss} KST`;
+        }
+
+        function renderPublicAgents() {
             const grid = document.getElementById('agents-grid');
+            if (!grid) return;
+
             grid.innerHTML = AGENTS.map((agent, idx) => `
                 <article onclick="openAgentModal(${idx})"
-                    class="group cursor-pointer bg-white border border-slate-200 rounded-lg overflow-hidden shadow-2xs hover:shadow-md hover:border-slate-400 transition-all flex flex-col justify-between">
+                    class="group cursor-pointer bg-white border border-zinc-300 ${agent.accentBorder} hover:border-zinc-900 transition-all flex flex-col justify-between overflow-hidden">
                     <div>
-                        <div class="aspect-[4/5] w-full bg-slate-100 border-b border-slate-200 overflow-hidden relative">
-                            <img src="${agent.image}" alt="${agent.name} 공식 프로필 사진" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300">
-                            <span class="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-mono-code font-bold bg-white/95 text-slate-800 border border-slate-300 rounded">${agent.code}</span>
+                        <div class="aspect-[4/5] bg-zinc-900 relative overflow-hidden border-b border-zinc-200">
+                            <img src="${agent.image}" alt="${agent.name} 요원 프로필"
+                                class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x500/18181b/ffffff?text=${encodeURIComponent(agent.name)}';">
+                            <span class="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-mono-code font-bold bg-black/80 text-white border border-zinc-700">${agent.code}</span>
                         </div>
-                        <div class="p-4">
-                            <div class="text-xs font-medium text-slate-500 mb-0.5">${agent.publicRole}</div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <h3 class="text-lg font-bold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">${agent.name}</h3>
-                                <span class="text-xs font-mono-code text-slate-400">${agent.guardian.split(' ')[0]}</span>
+                        <div class="p-5 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 text-[11px] font-semibold border rounded ${agent.badgeColor}">${agent.guardian}</span>
+                                <span class="text-xs font-mono-code text-zinc-500">${agent.sector} 권역</span>
                             </div>
+                            <div class="flex items-baseline gap-2">
+                                <h4 class="text-xl font-bold text-[#09090B] group-hover:underline">${agent.name}</h4>
+                                <span class="text-xs text-zinc-500">${agent.age}세 · ${agent.gender}</span>
+                            </div>
+                            <p class="text-xs font-medium text-zinc-600">${agent.publicRole}</p>
+                            <p class="text-xs text-zinc-600 line-clamp-3 leading-relaxed pt-1">${agent.publicTraits}</p>
                         </div>
                     </div>
-                    <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-600 group-hover:bg-slate-100 group-hover:text-slate-900 transition-colors">
-                        <span>프로필 열람</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    <div class="px-5 py-3 bg-zinc-50 border-t border-zinc-200 flex items-center justify-between text-xs font-semibold text-zinc-800">
+                        <span>요원 프로필 상세</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:translate-x-0.5 transition-transform"></i>
                     </div>
                 </article>
             `).join('');
-        }
-
-        function renderClassifiedAgents() {
-            const grid = document.getElementById('classified-agents-grid');
-            if (!grid) return;
-            grid.innerHTML = AGENTS.map((agent, idx) => `
-                <article onclick="openClassifiedAgentModal(${idx})"
-                    class="group cursor-pointer bg-zinc-950 border border-zinc-800 rounded-lg overflow-hidden hover:border-red-700 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-[4/5] w-full bg-black border-b border-zinc-800 overflow-hidden relative">
-                            <img src="${agent.image}" alt="${agent.name} 기밀 프로필 사진" class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300">
-                            <span class="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-mono-code font-bold bg-black/90 text-red-400 border border-red-900/70 rounded">${agent.classifiedCode}</span>
-                        </div>
-                        <div class="p-4">
-                            <div class="text-xs font-medium text-red-400/90 mb-0.5">${agent.sector} 매개체</div>
-                            <div class="flex items-baseline justify-between gap-2">
-                                <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition-colors">${agent.name}</h3>
-                                <span class="text-xs font-mono-code text-zinc-500">${agent.guardian.split(' ')[0]}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-4 py-2.5 bg-black/70 border-t border-zinc-800 flex items-center justify-between text-xs font-medium text-zinc-400 group-hover:bg-red-950/30 group-hover:text-red-300 transition-colors">
-                        <span>기밀 관찰 기록 열람</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function renderClassifiedInterviews() {
-            const list = document.getElementById('classified-interviews-list');
-            if (!list) return;
-            list.innerHTML = AGENTS.map((agent, idx) => `
-                <button onclick="openInterviewModal(${idx})"
-                    class="text-left p-4 sm:p-5 rounded bg-black/70 border border-zinc-800 hover:border-red-700 hover:bg-zinc-900/80 transition-all flex items-center justify-between gap-4 group">
-                    <div class="space-y-1.5 min-w-0">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-red-950/90 text-red-300 border border-red-900/80 rounded">은폐 기록</span>
-                            <span class="text-xs font-mono-code text-zinc-400">${agent.classifiedCode}</span>
-                        </div>
-                        <div class="text-sm sm:text-base font-bold text-white group-hover:text-red-400 transition-colors truncate">
-                            N.A.D.R. 인사 기록 — ${agent.name}
-                        </div>
-                        <div class="text-xs font-mono-code text-zinc-500">
-                            면접일: ${agent.interviewDate}
-                        </div>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-1.5 text-xs font-mono-code text-zinc-400 group-hover:text-red-300">
-                        <span>열람</span>
-                        <i data-lucide="file-text" class="w-4 h-4"></i>
-                    </div>
-                </button>
-            `).join('');
-        }
-
-        function openInterviewModal(idx) {
-            const agent = AGENTS[idx];
-            const container = document.getElementById('agent-modal-content');
-            container.innerHTML = `
-                <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-300">
-                    <div class="space-y-1.5">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-[#09090B] text-white rounded">CONCEALED ARCHIVE</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono-code font-semibold bg-red-50 text-red-800 border border-red-200 rounded">${agent.classifiedCode}</span>
-                        </div>
-                        <h3 class="text-lg sm:text-xl font-extrabold font-mono-code text-[#09090B] tracking-tight">
-                            N.A.D.R. 인사 기록 —————————— 기밀 문서
-                        </h3>
-                        <p class="text-xs sm:text-sm font-semibold text-slate-700">
-                            대상자: <strong class="text-[#09090B]">${agent.name}</strong> &nbsp;/&nbsp; 면접일: <span class="font-mono-code">${agent.interviewDate}</span>
-                        </p>
-                    </div>
-                    <button onclick="closeAgentModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100 shrink-0">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="mt-5 space-y-3 bg-slate-50 border border-slate-200 rounded-md p-4 sm:p-5 text-sm leading-relaxed">
-                    ${agent.interviewLog.map(entry => {
-                        const isInterviewer = entry.speaker === '면접관';
-                        return `
-                            <div class="${isInterviewer ? 'text-slate-500' : 'text-[#09090B] font-medium pl-3 border-l-2 border-slate-400'}">
-                                <span class="font-mono-code text-xs font-bold ${isInterviewer ? 'text-slate-600' : 'text-red-800'} mr-1.5">${entry.speaker}:</span>
-                                <span>${entry.text}</span>
-                            </div>
-                        `;
-                    }).join('')}
-                </div>
-
-                <div class="mt-4 p-4 rounded-md bg-[#09090B] text-zinc-100 text-xs sm:text-sm leading-relaxed border border-zinc-800">
-                    ${agent.interviewerOpinion}
-                </div>
-
-                <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs">
-                    <button onclick="openClassifiedAgentModal(${idx})" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#09090B] font-semibold">
-                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                        <span>${agent.name} 기밀 관찰 프로필로 이동</span>
-                    </button>
-                    <button onclick="closeAgentModal()" class="px-4 py-1.5 rounded bg-[#09090B] text-white font-semibold">닫기</button>
-                </div>
-            `;
-            document.getElementById('agent-modal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function openClassifiedAgentModal(idx) {
-            const agent = AGENTS[idx];
-            const container = document.getElementById('agent-modal-content');
-            container.innerHTML = `
-                <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
-                    <div class="flex items-center gap-4">
-                        <img src="${agent.image}" alt="${agent.name}" class="w-16 h-20 rounded object-cover object-top border border-slate-300 shrink-0">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-red-950 text-red-200 rounded">${agent.classifiedCode} // TOP SECRET</span>
-                                <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-300 rounded">${agent.guardian}</span>
-                            </div>
-                            <h3 class="text-2xl font-bold text-[#0F172A]">${agent.name}</h3>
-                            <p class="text-sm font-medium text-red-700 mt-0.5">${agent.sector} 제물 매개체 (대외 직책: ${agent.publicRole})</p>
-                        </div>
-                    </div>
-                    <button onclick="closeAgentModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="mt-5 grid grid-cols-3 gap-3 text-xs">
-                    <div class="p-3 rounded-md bg-slate-50 border border-slate-200">
-                        <div class="text-slate-400 mb-0.5">연령</div>
-                        <div class="font-bold text-slate-800 text-sm">${agent.age}세</div>
-                    </div>
-                    <div class="p-3 rounded-md bg-slate-50 border border-slate-200">
-                        <div class="text-slate-400 mb-0.5">성별</div>
-                        <div class="font-bold text-slate-800 font-mono-code text-sm">${agent.gender}</div>
-                    </div>
-                    <div class="p-3 rounded-md bg-slate-50 border border-slate-200">
-                        <div class="text-slate-400 mb-0.5">의식 배정</div>
-                        <div class="font-bold text-red-800 text-sm">황룡 강림 매개체</div>
-                    </div>
-                </div>
-
-                <div class="mt-5 space-y-4">
-                    <div>
-                        <h4 class="text-xs font-mono-code font-bold text-red-700 uppercase mb-1.5">기밀 프로필 // 심층 성향 및 신성 침식 기록</h4>
-                        <div class="text-sm text-slate-800 leading-relaxed bg-red-50/50 p-4 rounded-md border border-red-200 space-y-3">
-                            ${agent.classifiedTraits.map(p => `<p>${p}</p>`).join('')}
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 class="text-xs font-mono-code font-bold text-red-900 uppercase mb-1.5">1급 기밀 생체·심리 통제 관찰 일지</h4>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-zinc-100 p-4 rounded-md border border-zinc-300">${agent.classifiedNote}</p>
-                    </div>
-
-                    <div class="p-3.5 rounded-md bg-zinc-900 text-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div>
-                            <span class="font-mono-code text-red-400 font-bold mr-2">CONCEALED RECORD</span>
-                            <span>N.A.D.R. 인사 기록 — 기밀 문서 (${agent.interviewDate})</span>
-                        </div>
-                        <button onclick="openInterviewModal(${idx})" class="px-3 py-1.5 rounded bg-red-900 hover:bg-red-800 text-white font-semibold transition-colors">
-                            면접 녹취록 열람 →
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                        <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200">
-                            <div class="font-mono-code font-bold text-slate-800 mb-1">LIKE</div>
-                            <div class="text-slate-600">${agent.like}</div>
-                        </div>
-                        <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200">
-                            <div class="font-mono-code font-bold text-slate-800 mb-1">HATE</div>
-                            <div class="text-slate-600">${agent.hate}</div>
-                        </div>
-                        <div class="p-3.5 rounded-md bg-red-50/70 border border-red-200">
-                            <div class="font-mono-code font-bold text-red-800 mb-1">SCARY</div>
-                            <div class="text-red-900 font-medium">${agent.scary}</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('agent-modal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function openClassifiedAdvisorModal() {
-            const container = document.getElementById('agent-modal-content');
-            container.innerHTML = `
-                <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
-                    <div class="flex items-center gap-4">
-                        <img src="https://i.ibb.co/kstb9YZN/IMG-5726.png" alt="임흑아 기밀 프로필" class="w-16 h-20 rounded object-cover object-top border border-slate-300 shrink-0">
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-red-950 text-red-200 rounded">NADR-◼︎◼︎◼︎◼︎-000 // TOP SECRET</span>
-                                <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-300 rounded">황룡 의식 집행자</span>
-                            </div>
-                            <h3 class="text-2xl font-bold text-[#0F172A]">임흑아</h3>
-                            <p class="text-sm font-medium text-red-700 mt-0.5">의례자문위원회 실권자 (대외 직책: 변칙개체 특수대응부 특별 의례고문)</p>
-                        </div>
-                    </div>
-                    <button onclick="closeAgentModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="mt-5 grid grid-cols-3 gap-3 text-xs">
-                    <div class="p-3 rounded-md bg-slate-50 border border-slate-200">
-                        <div class="text-slate-400 mb-0.5">연령</div>
-                        <div class="font-bold text-slate-800 text-sm">불명</div>
-                    </div>
-                    <div class="p-3 rounded-md bg-slate-50 border border-slate-200">
-                        <div class="text-slate-400 mb-0.5">성별</div>
-                        <div class="font-bold text-slate-800 font-mono-code text-sm">XY</div>
-                    </div>
-                    <div class="p-3 rounded-md bg-slate-50 border border-slate-200">
-                        <div class="text-slate-400 mb-0.5">관할 권한</div>
-                        <div class="font-bold text-red-800 text-sm">전 구역 통제권</div>
-                    </div>
-                </div>
-
-                <div class="mt-5 space-y-4">
-                    <div>
-                        <h4 class="text-xs font-mono-code font-bold text-red-700 uppercase mb-1.5">기밀 프로필 // 심층 성향 및 본질 기록</h4>
-                        <div class="text-sm text-slate-800 leading-relaxed bg-red-50/50 p-4 rounded-md border border-red-200 space-y-3">
-                            <p>항상 고요한 기류를 두르고 다니는 소년. 표정과 어조를 다스리는 감각이 기울어져 있어, 사태가 아무리 험악하게 틀어져도 나직하고 온화한 목소리를 가다듬는다. 대놓고 적의나 멸시를 드러내는 상대를 마주해도 결코 눈짓 하나 흔들리지 않으며, 그저 다정한 미소를 띤 채 뼈를 파고드는 신탁을 낮게 속삭일 뿐이다. 사방신의 그릇이 된 네 소녀를 따스하게 감싸 안는 구원자처럼 굴지만, 정작 자신의 진의(眞意)는 단 한 명에게도 내어주지 않은 채 냉정하게 제 목적지로 걸음을 옮긴다.</p>
-                            <p>사람에게 어설픈 배려나 동정을 베푸는 일 따위는 스스로의 격을 떨어뜨리는 낭비라 여긴다. 다만 어린 시절 집요하게 이식받은 신성한 규율과 무속적 기품 때문에, 그 누구를 상대하든 결점 없는 정갈한 예법을 내보인다. 그 완벽하게 단련된 위선적 태도가 대중과 연구진의 눈에는 거룩하고 숭고한 성자의 품격으로 비쳐지는 것이다.</p>
-                            <p>누군가 자신에게 품은 애정이나 두려움 따위의 감정은 고작 기만에 불과하다. 증명 불가능한 '마음'이나 '믿음' 같은 추상적인 기호는 아예 가치조차 두지 않는다. 그에게 있어 오직 손끝에 잡히는 핏빛 구슬, 서늘하게 빛나는 보석, 그리고 실체로 존재하는 신성의 정수만이 유일하게 신뢰할 수 있는 '사랑'이자 '진실'이다.</p>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 class="text-xs font-mono-code font-bold text-red-900 uppercase mb-1.5">1급 기밀 생체·심리 통제 관찰 일지</h4>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-zinc-100 p-4 rounded-md border border-zinc-300">의례자문위원회 실권자이자 황룡 강림 의식의 실질적 집행자. 대외 직책은 특별 의례고문으로 위장되어 있으나, 실제 지맥 조율과 사방위 매개체 4인의 심리 통제를 전담하고 있다. 감정적 동요나 생체 파동 변이가 전혀 관측되지 않는 특수 개체.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                        <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200">
-                            <div class="font-mono-code font-bold text-slate-800 mb-1">LIKE</div>
-                            <div class="text-slate-600">정제된 물성 | 예법 | 정적</div>
-                        </div>
-                        <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200">
-                            <div class="font-mono-code font-bold text-slate-800 mb-1">HATE</div>
-                            <div class="text-slate-600">추상적인 믿음 | 어설픈 배려 | 무례함</div>
-                        </div>
-                        <div class="p-3.5 rounded-md bg-red-50/70 border border-red-200">
-                            <div class="font-mono-code font-bold text-red-800 mb-1">SCARY</div>
-                            <div class="text-red-900 font-medium">사방신의 완전 각성, 영원한 미물화, 봉인</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('agent-modal').classList.remove('hidden');
-            lucide.createIcons();
         }
 
         function renderNotices() {
             const list = document.getElementById('notices-list');
             if (!list) return;
+
             list.innerHTML = NOTICES.map((notice, idx) => `
-                <button onclick="openNoticeModal(${idx})" class="w-full text-left px-5 py-4 hover:bg-slate-50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="shrink-0 px-2.5 py-0.5 text-xs font-semibold rounded border ${notice.tagClass}">${notice.tag}</span>
-                        <span class="text-sm font-semibold text-slate-800 group-hover:text-[#1E3A8A] truncate">${notice.title}</span>
+                <button type="button" onclick="openNoticeModal(${idx})"
+                    class="w-full text-left p-5 sm:px-6 hover:bg-zinc-50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 min-w-0">
+                        <span class="inline-flex w-fit px-2.5 py-0.5 text-xs font-semibold border rounded ${notice.tagClass}">${notice.tag}</span>
+                        <span class="text-sm sm:text-base font-bold text-[#09090B] group-hover:underline truncate">${notice.title}</span>
                     </div>
-                    <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
-                        <span class="text-xs font-mono-code text-slate-400">${notice.date}</span>
-                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-[#1E3A8A]"></i>
+                    <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0 text-xs text-zinc-500 font-mono-code">
+                        <span>${notice.date}</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400 group-hover:text-zinc-900"></i>
                     </div>
                 </button>
             `).join('');
         }
 
+        function renderClassifiedContent() {
+            const agentsGrid = document.getElementById('classified-agents-grid');
+            if (agentsGrid) {
+                agentsGrid.innerHTML = AGENTS.map((agent, idx) => `
+                    <article onclick="openClassifiedAgentModal(${idx})"
+                        class="group cursor-pointer bg-zinc-950/90 border border-zinc-800 hover:border-red-700 rounded-lg overflow-hidden flex flex-col justify-between transition-all">
+                        <div>
+                            <div class="aspect-[4/5] bg-black relative overflow-hidden border-b border-zinc-800">
+                                <img src="${agent.image}" alt="${agent.name} 기밀 관찰 사진"
+                                    class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x500/09090b/f87171?text=${encodeURIComponent(agent.classifiedCode)}';">
+                                <span class="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-mono-code font-bold bg-red-950/90 text-red-200 border border-red-800 rounded">${agent.classifiedCode}</span>
+                            </div>
+                            <div class="p-5 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2 text-xs font-mono-code">
+                                    <span class="text-red-400 font-semibold">${agent.guardian}</span>
+                                    <span class="text-zinc-500">${agent.sector} 매개체</span>
+                                </div>
+                                <div class="flex items-baseline gap-2">
+                                    <h3 class="text-xl font-bold text-white group-hover:text-red-400 transition-colors">${agent.name}</h3>
+                                    <span class="text-xs text-zinc-400">${agent.age}세 · ${agent.gender}</span>
+                                </div>
+                                <p class="text-xs text-zinc-400 line-clamp-3 leading-relaxed">${agent.classifiedNote}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 py-3 bg-black/60 border-t border-zinc-800 flex items-center justify-between text-xs font-mono-code text-red-300">
+                            <span>심층 관찰 기록 열람</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            const interviewsList = document.getElementById('classified-interviews-list');
+            if (interviewsList) {
+                interviewsList.innerHTML = AGENTS.map((agent, idx) => `
+                    <button type="button" onclick="openInterviewModal(${idx})"
+                        class="text-left p-4 rounded-md bg-black/60 border border-zinc-800 hover:border-red-700/80 transition-colors flex items-center justify-between gap-4 group">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 text-xs font-mono-code text-red-400">
+                                <span>${agent.classifiedCode}</span>
+                                <span class="text-zinc-600">|</span>
+                                <span class="text-zinc-400">${agent.interviewDate}</span>
+                            </div>
+                            <div class="text-sm sm:text-base font-bold text-white group-hover:text-red-300 truncate">
+                                [${agent.guardian}] ${agent.name} 피험자 초기 면접 녹취록
+                            </div>
+                            <p class="text-xs text-zinc-400 truncate">${agent.interviewerOpinion}</p>
+                        </div>
+                        <i data-lucide="file-text" class="w-5 h-5 text-zinc-500 group-hover:text-red-400 shrink-0"></i>
+                    </button>
+                `).join('');
+            }
+
+            const filesList = document.getElementById('classified-files-list');
+            if (filesList) {
+                filesList.innerHTML = CLASSIFIED_FILES.map((file, idx) => `
+                    <button type="button" onclick="openFileViewerModal(${idx})"
+                        class="text-left p-4 rounded-md bg-black/60 border border-zinc-800 hover:border-red-700/80 transition-colors flex items-center justify-between gap-4 group">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex items-center gap-2 text-xs font-mono-code">
+                                <span class="px-2 py-0.5 rounded bg-red-950/90 text-red-300 border border-red-800/80">${file.category}</span>
+                                <span class="text-zinc-500">${file.code}</span>
+                            </div>
+                            <div class="text-sm font-bold text-white group-hover:text-red-300 truncate">${file.fileName}</div>
+                            <div class="text-xs text-zinc-400 truncate">대상: ${file.subject} (원본 PDF)</div>
+                        </div>
+                        <i data-lucide="eye" class="w-5 h-5 text-zinc-500 group-hover:text-red-400 shrink-0"></i>
+                    </button>
+                `).join('');
+            }
+        }
+
         // =====================================================================
-        // 4. 모달 제어 및 인터랙션
+        // 4. 네비게이션 및 모달 제어 함수
         // =====================================================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
         function openAgentModal(idx) {
             const agent = AGENTS[idx];
-            const container = document.getElementById('agent-modal-content');
-            container.innerHTML = `
+            const modal = document.getElementById('agent-modal');
+            const content = document.getElementById('agent-modal-content');
+            if (!agent || !modal || !content) return;
+
+            content.innerHTML = `
                 <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
                     <div class="flex items-center gap-4">
                         <img src="${agent.image}" alt="${agent.name}" class="w-16 h-20 rounded object-cover object-top border border-slate-300 shrink-0">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-[#0F172A] text-white rounded">${agent.code}</span>
-                                <span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-300 rounded">${agent.guardian}</span>
+                                <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-[#09090B] text-white rounded">${agent.code}</span>
+                                <span class="px-2 py-0.5 text-[11px] font-semibold border rounded ${agent.badgeColor}">${agent.guardian}</span>
                             </div>
-                            <h3 class="text-2xl font-bold text-[#0F172A]">${agent.name}</h3>
+                            <h3 class="text-2xl font-bold text-[#09090B]">${agent.name}</h3>
                             <p class="text-sm font-medium text-slate-600 mt-0.5">${agent.publicRole}</p>
                         </div>
                     </div>
-                    <button onclick="closeAgentModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-md hover:bg-slate-100">
+                    <button type="button" onclick="closeAgentModal()" class="text-slate-400 hover:text-slate-800 p-1.5 rounded-md hover:bg-slate-100">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -1455,10 +1404,9 @@
 
                 <div class="mt-5 space-y-4">
                     <div>
-                        <h4 class="text-xs font-mono-code font-bold text-slate-500 uppercase mb-1.5">요원 성향 및 공식 기록</h4>
+                        <h4 class="text-xs font-mono-code font-bold text-slate-500 uppercase mb-1.5">공식 인물 평가</h4>
                         <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-md border border-slate-200">${agent.publicTraits}</p>
                     </div>
-
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div class="p-3.5 rounded-md bg-slate-50 border border-slate-200">
                             <div class="font-mono-code font-bold text-slate-800 mb-1">LIKE</div>
@@ -1471,260 +1419,329 @@
                     </div>
                 </div>
             `;
-            document.getElementById('agent-modal').classList.remove('hidden');
-            lucide.createIcons();
+
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openClassifiedAgentModal(idx) {
+            const agent = AGENTS[idx];
+            const modal = document.getElementById('agent-modal');
+            const content = document.getElementById('agent-modal-content');
+            if (!agent || !modal || !content) return;
+
+            content.innerHTML = `
+                <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div class="flex items-center gap-4">
+                        <img src="${agent.image}" alt="${agent.name}" class="w-16 h-20 rounded object-cover object-top border border-slate-300 shrink-0">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-red-950 text-red-200 rounded">${agent.classifiedCode}</span>
+                                <span class="px-2 py-0.5 text-[11px] font-semibold border rounded ${agent.badgeColor}">${agent.guardian}</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-[#09090B]">${agent.name} (기밀 관찰 기록)</h3>
+                            <p class="text-xs font-mono-code text-red-700 mt-0.5">SCARY: ${agent.scary}</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeAgentModal()" class="text-slate-400 hover:text-slate-800 p-1.5 rounded-md hover:bg-slate-100">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="mt-5 space-y-4">
+                    <div class="p-4 rounded-md bg-red-50/70 border border-red-200">
+                        <div class="text-xs font-mono-code font-bold text-red-800 mb-1">1급 통제 관찰 메모</div>
+                        <p class="text-sm text-red-950 leading-relaxed">${agent.classifiedNote}</p>
+                    </div>
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-mono-code font-bold text-slate-500 uppercase">심층 심리 및 신성 침식 분석</h4>
+                        ${agent.classifiedTraits.map(paragraph => `
+                            <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-md border border-slate-200">${paragraph}</p>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeAgentModal() {
-            document.getElementById('agent-modal').classList.add('hidden');
+            const modal = document.getElementById('agent-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
         function openAdvisorModal() {
-            document.getElementById('advisor-modal').classList.remove('hidden');
-            lucide.createIcons();
+            const modal = document.getElementById('advisor-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
         }
 
         function closeAdvisorModal() {
-            document.getElementById('advisor-modal').classList.add('hidden');
+            const modal = document.getElementById('advisor-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function openClassifiedAdvisorModal() {
+            const modal = document.getElementById('agent-modal');
+            const content = document.getElementById('agent-modal-content');
+            if (!modal || !content) return;
+
+            content.innerHTML = `
+                <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.ibb.co/kstb9YZN/IMG-5726.png" alt="임흑아 기밀 기록" class="w-16 h-20 rounded object-cover object-top border border-slate-300 shrink-0">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 text-[11px] font-mono-code font-bold bg-red-950 text-red-200 rounded">NADR-◼︎◼︎◼︎◼︎-000</span>
+                                <span class="px-2 py-0.5 text-[11px] font-semibold bg-zinc-100 text-zinc-900 border border-zinc-300 rounded">황룡 의식 집행자</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-[#09090B]">임흑아 (기밀 기록)</h3>
+                            <p class="text-xs font-mono-code text-red-700 mt-0.5">대외 직책: 변칙개체 특수대응부 특별 의례고문</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeAgentModal()" class="text-slate-400 hover:text-slate-800 p-1.5 rounded-md hover:bg-slate-100">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="mt-5 space-y-3 text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-md border border-slate-200">
+                    <p>최초의 의례가 집전된 이래 연구원 상층부와 사방위 매개체 4인을 실질적으로 조율해 온 황룡 의식의 핵심 집행자입니다.</p>
+                    <p>감정이나 신념이 아닌 물성(핏빛 구슬, 보석, 신성의 정수)만을 진실로 취급하며, 네 명의 매개체가 임계점에 도달하는 순간 중앙 제단에서 황룡 강림 의식을 완수하려 합니다.</p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openInterviewModal(idx) {
+            const agent = AGENTS[idx];
+            const modal = document.getElementById('notice-modal');
+            const content = document.getElementById('notice-modal-content');
+            if (!agent || !modal || !content) return;
+
+            content.innerHTML = `
+                <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div>
+                        <div class="text-xs font-mono-code font-bold text-red-700">${agent.classifiedCode} // ${agent.interviewDate}</div>
+                        <h3 class="text-lg font-bold text-[#09090B] mt-1">${agent.name} (${agent.guardian}) 초기 면접 녹취록</h3>
+                    </div>
+                    <button type="button" onclick="closeNoticeModal()" class="text-slate-400 hover:text-slate-800 p-1 rounded-md">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="mt-4 max-h-[55vh] overflow-y-auto space-y-2.5 pr-1 text-xs sm:text-sm">
+                    ${agent.interviewLog.map(line => `
+                        <div class="p-3 rounded bg-slate-50 border border-slate-200">
+                            <span class="font-bold text-[#09090B] mr-2">${line.speaker}:</span>
+                            <span class="text-slate-700">${line.text}</span>
+                        </div>
+                    `).join('')}
+                    <div class="p-3.5 rounded bg-amber-50 border border-amber-200 text-amber-950 font-medium">
+                        ${agent.interviewerOpinion}
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function openFileViewerModal(idx) {
+            const file = CLASSIFIED_FILES[idx];
+            const modal = document.getElementById('file-viewer-modal');
+            const meta = document.getElementById('file-viewer-meta');
+            const title = document.getElementById('file-viewer-title');
+            const iframe = document.getElementById('file-viewer-iframe');
+            const external = document.getElementById('file-viewer-external');
+            if (!file || !modal || !iframe) return;
+
+            const previewUrl = `https://drive.google.com/file/d/${file.driveId}/preview`;
+            const viewUrl = `https://drive.google.com/file/d/${file.driveId}/view?usp=drive_link`;
+
+            if (meta) meta.textContent = `${file.code} // ${file.category} // ${file.subject}`;
+            if (title) title.textContent = file.fileName;
+            if (external) external.href = viewUrl;
+            iframe.src = previewUrl;
+
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeFileViewerModal() {
+            const modal = document.getElementById('file-viewer-modal');
+            const iframe = document.getElementById('file-viewer-iframe');
+            if (iframe) iframe.src = '';
+            if (modal) modal.classList.add('hidden');
         }
 
         function openNoticeModal(idx) {
             const notice = NOTICES[idx];
-            const container = document.getElementById('notice-modal-content');
-            container.innerHTML = `
+            const modal = document.getElementById('notice-modal');
+            const content = document.getElementById('notice-modal-content');
+            if (!notice || !modal || !content) return;
+
+            content.innerHTML = `
                 <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
                     <div>
-                        <div class="flex items-center gap-2 mb-2">
-                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded border ${notice.tagClass}">${notice.tag}</span>
-                            <span class="text-xs font-mono-code text-slate-400">${notice.date}</span>
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2.5 py-0.5 text-xs font-semibold border rounded ${notice.tagClass}">${notice.tag}</span>
+                            <span class="text-xs font-mono-code text-slate-500">${notice.date}</span>
                         </div>
-                        <h3 class="text-lg sm:text-xl font-bold text-[#0F172A] leading-snug">${notice.title}</h3>
+                        <h3 class="text-lg sm:text-xl font-bold text-[#09090B]">${notice.title}</h3>
                     </div>
-                    <button onclick="closeNoticeModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-md">
+                    <button type="button" onclick="closeNoticeModal()" class="text-slate-400 hover:text-slate-800 p-1 rounded-md">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
-                <div class="mt-5 space-y-3 text-sm text-slate-700 leading-relaxed">
+                <div class="mt-5 space-y-3.5 text-sm text-slate-700 leading-relaxed">
                     ${notice.body.map(p => `<p>${p}</p>`).join('')}
                 </div>
-                <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between items-center text-xs text-slate-400">
-                    <span>국립방위변칙연구원 대변인실</span>
-                    <button onclick="closeNoticeModal()" class="px-4 py-1.5 rounded bg-[#0F172A] text-white font-semibold">닫기</button>
+                <div class="mt-6 pt-4 border-t border-slate-200 text-right">
+                    <button type="button" onclick="closeNoticeModal()" class="px-4 py-2 rounded-md bg-[#09090B] text-white text-xs font-semibold hover:bg-zinc-800">닫기</button>
                 </div>
             `;
-            document.getElementById('notice-modal').classList.remove('hidden');
-            lucide.createIcons();
+
+            modal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeNoticeModal() {
-            document.getElementById('notice-modal').classList.add('hidden');
+            const modal = document.getElementById('notice-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
         function openReportModal() {
-            document.getElementById('report-form').reset();
-            document.getElementById('report-form').classList.remove('hidden');
-            document.getElementById('report-success').classList.add('hidden');
-            document.getElementById('report-modal').classList.remove('hidden');
-            lucide.createIcons();
+            const modal = document.getElementById('report-modal');
+            const form = document.getElementById('report-form');
+            const success = document.getElementById('report-success');
+            if (form) {
+                form.reset();
+                form.classList.remove('hidden');
+            }
+            if (success) success.classList.add('hidden');
+            if (modal) {
+                modal.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
         }
 
         function closeReportModal() {
-            document.getElementById('report-modal').classList.add('hidden');
+            const modal = document.getElementById('report-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
-        function submitReport(e) {
-            e.preventDefault();
-            document.getElementById('report-form').classList.add('hidden');
-            document.getElementById('report-success').classList.remove('hidden');
-            lucide.createIcons();
+        function submitReport(event) {
+            event.preventDefault();
+            const form = document.getElementById('report-form');
+            const success = document.getElementById('report-success');
+            if (form) form.classList.add('hidden');
+            if (success) success.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
         }
 
+        // =====================================================================
+        // 5. 기밀 인증 및 모드 전환 로직 (인증 코드: SENW)
+        // =====================================================================
         function openAuthModal() {
-            document.getElementById('clearance-input').value = '';
-            document.getElementById('auth-error').classList.add('hidden');
-            document.getElementById('auth-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('clearance-input').focus(), 50);
+            const modal = document.getElementById('auth-modal');
+            const input = document.getElementById('clearance-input');
+            const error = document.getElementById('auth-error');
+            if (error) error.classList.add('hidden');
+            if (input) {
+                input.value = '';
+                setTimeout(() => input.focus(), 50);
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
         }
 
         function closeAuthModal() {
-            document.getElementById('auth-modal').classList.add('hidden');
+            const modal = document.getElementById('auth-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
-        function verifyClearance(e) {
-            e.preventDefault();
-            const val = document.getElementById('clearance-input').value.trim().toUpperCase();
-            if (val === 'SENW') {
+        function verifyClearance(event) {
+            event.preventDefault();
+            const input = document.getElementById('clearance-input');
+            const error = document.getElementById('auth-error');
+            if (!input) return;
+
+            const code = input.value.trim().toUpperCase();
+            if (code === 'SENW') {
+                if (error) error.classList.add('hidden');
                 closeAuthModal();
-                startClassifiedLoading();
-            } else {
-                document.getElementById('auth-error').classList.remove('hidden');
+                enterClassifiedModeWithLoader();
+            } else if (error) {
+                error.classList.remove('hidden');
             }
         }
 
-        function startClassifiedLoading() {
+        function enterClassifiedModeWithLoader() {
             const loader = document.getElementById('classified-loader');
-            const card = document.getElementById('loader-card');
-            const header = document.getElementById('loader-header');
-            const ping = document.getElementById('loader-ping');
-            const badge = document.getElementById('loader-badge');
-            const title = document.getElementById('loader-title');
-            const subtitle = document.getElementById('loader-subtitle');
-            const track = document.getElementById('loader-track');
             const bar = document.getElementById('loader-bar');
-            const percent = document.getElementById('loader-percent');
+            const pct = document.getElementById('loader-percent');
             const logs = document.getElementById('loader-logs');
+            const publicPortal = document.getElementById('public-portal');
+            const classifiedPortal = document.getElementById('classified-portal');
 
-            // 다크 + 레드 기밀 진입 테마 적용
-            loader.className = 'fixed inset-0 z-50 bg-[#050507] text-zinc-200 flex items-center justify-center p-6 classified-scanline';
-            card.className = 'w-full max-w-lg border border-red-900/70 bg-black/95 p-6 sm:p-8 space-y-6 shadow-2xl';
-            header.className = 'flex items-center justify-between border-b border-red-950 pb-4';
-            ping.className = 'w-2.5 h-2.5 rounded-full bg-red-600 animate-ping';
-            badge.className = 'text-xs font-mono-code font-bold tracking-widest text-red-500';
-            badge.textContent = 'CLEARANCE VERIFIED // OMEGA';
-            title.className = 'text-base sm:text-lg font-bold text-white tracking-tight';
-            subtitle.className = 'text-xs text-zinc-400 font-mono-code';
-            track.className = 'w-full h-2 bg-zinc-900 border border-zinc-800 overflow-hidden';
-            bar.className = 'h-full bg-red-600 transition-all duration-150';
-            percent.className = 'text-xs font-mono-code font-bold text-red-400';
-            logs.className = 'bg-zinc-950 border border-zinc-900 p-3.5 font-mono-code text-[11px] text-zinc-400 space-y-1.5 min-h-[104px]';
+            if (!loader || !bar || !pct || !logs) return;
 
-            title.textContent = '1급 기밀 기록 보관소 복호화 중...';
-            subtitle.textContent = 'DECRYPTING PROJECT HWANGRYONG & SUBJECT ARCHIVES';
+            loader.classList.remove('hidden');
             bar.style.width = '0%';
-            percent.textContent = '0%';
+            pct.textContent = '0%';
             logs.innerHTML = '<div>&gt; 사방위 지맥 공명 위상 [S-E-N-W] 일치 확인...</div>';
 
             const steps = [
-                { pct: '28%', msg: '&gt; 지휘부 OMEGA 보안 토큰 검증 완료...' },
-                { pct: '61%', msg: '&gt; 대외 위장 프로토콜 해제 및 심층 기록 복호화 중...' },
-                { pct: '89%', msg: '&gt; PROJECT HWANGRYONG 및 사방위 매개체 일지 로드...' },
-                { pct: '100%', msg: '&gt; ACCESS GRANTED. 기밀 아카이브로 전환합니다.' }
+                { p: 32, msg: '> LEVEL-0 보안 키 검증 완료. OMEGA 격리 구역 접속 중...' },
+                { p: 68, msg: '> 프로젝트 황룡 및 사방신 매개체 관찰 기록 복호화 중...' },
+                { p: 100, msg: '> 1급 기밀 기록 보관소 연결 완료.' }
             ];
 
-            steps.forEach((step, idx) => {
-                setTimeout(() => {
-                    bar.style.width = step.pct;
-                    percent.textContent = step.pct;
-                    const line = document.createElement('div');
-                    if (idx === steps.length - 1) {
-                        line.className = 'text-red-400 font-bold';
-                    }
-                    line.innerHTML = step.msg;
-                    logs.appendChild(line);
-                }, (idx + 1) * 420);
-            });
-
-            setTimeout(() => {
-                loader.classList.add('hidden');
-                document.getElementById('public-portal').classList.add('hidden');
-                document.getElementById('classified-portal').classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                lucide.createIcons();
-            }, 2050);
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < steps.length) {
+                    const step = steps[i];
+                    bar.style.width = `${step.p}%`;
+                    pct.textContent = `${step.p}%`;
+                    logs.innerHTML += `<div class="text-red-300">${step.msg}</div>`;
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    renderClassifiedContent();
+                    if (publicPortal) publicPortal.classList.add('hidden');
+                    if (classifiedPortal) classifiedPortal.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                    loader.classList.add('hidden');
+                    if (window.lucide) lucide.createIcons();
+                }
+            }, 260);
         }
 
         function exitClassifiedMode() {
-            const loader = document.getElementById('classified-loader');
-            const card = document.getElementById('loader-card');
-            const header = document.getElementById('loader-header');
-            const ping = document.getElementById('loader-ping');
-            const badge = document.getElementById('loader-badge');
-            const title = document.getElementById('loader-title');
-            const subtitle = document.getElementById('loader-subtitle');
-            const track = document.getElementById('loader-track');
-            const bar = document.getElementById('loader-bar');
-            const percent = document.getElementById('loader-percent');
-            const logs = document.getElementById('loader-logs');
-
-            // 화이트 + 블루/스카이블루 공식 포털 복귀 테마 적용
-            loader.className = 'fixed inset-0 z-50 bg-[#F8FAFC] text-slate-800 flex items-center justify-center p-6';
-            card.className = 'w-full max-w-lg rounded-lg border border-sky-200 bg-white p-6 sm:p-8 space-y-6 shadow-xl';
-            header.className = 'flex items-center justify-between border-b border-slate-200 pb-4';
-            ping.className = 'w-2.5 h-2.5 rounded-full bg-sky-500 animate-ping';
-            badge.className = 'text-xs font-mono-code font-bold tracking-widest text-blue-600';
-            badge.textContent = 'PUBLIC PORTAL // SYNCING';
-            title.className = 'text-base sm:text-lg font-bold text-slate-900 tracking-tight';
-            subtitle.className = 'text-xs text-slate-500 font-mono-code';
-            track.className = 'w-full h-2 rounded-full bg-sky-100 border border-sky-200 overflow-hidden';
-            bar.className = 'h-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-150';
-            percent.className = 'text-xs font-mono-code font-bold text-blue-600';
-            logs.className = 'rounded-md bg-slate-50 border border-slate-200 p-3.5 font-mono-code text-[11px] text-slate-600 space-y-1.5 min-h-[104px]';
-
-            title.textContent = '기밀 아카이브 봉인 및 대국민 포털 전환 중...';
-            subtitle.textContent = 'SEALING CLASSIFIED ARCHIVES & RESTORING PUBLIC PORTAL';
-            bar.style.width = '0%';
-            percent.textContent = '0%';
-            logs.innerHTML = '<div>&gt; 열람 세션 로그 소거 및 기밀 문서 암호화 시작...</div>';
-
-            const steps = [
-                { pct: '31%', msg: '&gt; 1급 기밀 관찰 일지 및 은폐 인사 기록 봉인 완료...' },
-                { pct: '64%', msg: '&gt; 지휘부 OMEGA 인가 토큰 회수 처리 중...' },
-                { pct: '90%', msg: '&gt; 대국민 공식 포털 표준 인터페이스 재가동...' },
-                { pct: '100%', msg: '&gt; SESSION CLOSED. 대국민 포털로 복귀합니다.' }
-            ];
-
-            steps.forEach((step, idx) => {
-                setTimeout(() => {
-                    bar.style.width = step.pct;
-                    percent.textContent = step.pct;
-                    const line = document.createElement('div');
-                    if (idx === steps.length - 1) {
-                        line.className = 'text-blue-600 font-bold';
-                    }
-                    line.innerHTML = step.msg;
-                    logs.appendChild(line);
-                }, (idx + 1) * 420);
-            });
-
-            setTimeout(() => {
-                loader.classList.add('hidden');
-                document.getElementById('classified-portal').classList.add('hidden');
-                document.getElementById('public-portal').classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                lucide.createIcons();
-            }, 2050);
+            const publicPortal = document.getElementById('public-portal');
+            const classifiedPortal = document.getElementById('classified-portal');
+            if (classifiedPortal) classifiedPortal.classList.add('hidden');
+            if (publicPortal) publicPortal.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            if (window.lucide) lucide.createIcons();
         }
 
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        function updateLiveClock() {
-            const el = document.getElementById('live-clock');
-            if (!el) return;
-            const now = new Date();
-            el.textContent = now.toTimeString().split(' ')[0] + ' KST';
-        }
-
-        // 배경 클릭 및 ESC 키로 모달 닫기
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeAgentModal();
-                closeAdvisorModal();
-                closeNoticeModal();
-                closeReportModal();
-                closeAuthModal();
-            }
-        });
-
-        ['agent-modal', 'advisor-modal', 'notice-modal', 'report-modal', 'auth-modal'].forEach(id => {
-            document.getElementById(id).addEventListener('click', (e) => {
-                if (e.target.id === id) {
-                    e.target.classList.add('hidden');
-                }
-            });
-        });
-
-        // 초기화 실행
-        window.onload = function () {
-            renderAgents();
-            renderClassifiedAgents();
-            renderClassifiedInterviews();
+        // =====================================================================
+        // 6. 앱 초기화
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+            renderPublicAgents();
             renderNotices();
-            updateLiveClock();
-            setInterval(updateLiveClock, 1000);
-            lucide.createIcons();
-        };
+            if (window.lucide) lucide.createIcons();
+        });
     </script>
 </body>
 </html>
