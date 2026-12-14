@@ -1711,7 +1711,7 @@
         function verifyClearance(e) {
             e.preventDefault();
             const val = document.getElementById('clearance-input').value.trim().toUpperCase();
-            if (val === 'SENW' || val === '0000') {
+            if (val === 'SENW' || val === '1234') {
                 closeAuthModal();
                 startClassifiedLoading();
             } else {
